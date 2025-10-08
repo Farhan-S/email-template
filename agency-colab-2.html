@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scale Without Limits | PiRhoTech Partnership</title>
+    <style type="text/css">
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+      /* Reset styles */
+      body,
+      table,
+      td,
+      p,
+      a,
+      li,
+      blockquote {
+        -webkit-text-size-adjust: 100%;
+        -ms-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          Roboto, sans-serif;
+      }
+
+      table {
+        border-spacing: 0;
+        border-collapse: collapse;
+        mso-table-lspace: 0pt;
+        mso-table-rspace: 0pt;
+      }
+
+      table td {
+        border-collapse: collapse;
+      }
+
+      img {
+        -ms-interpolation-mode: bicubic;
+        border: 0;
+      }
+
+      .gradient-bg {
+        background: linear-gradient(
+          135deg,
+          #0f0f23 0%,
+          #1a1a2e 25%,
+          #16213e 50%,
+          #1a1a2e 75%,
+          #0f0f23 100%
+        );
+      }
+
+      .highlight-box {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 16px;
+        padding: 32px 24px;
+        margin: 24px 0;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .highlight-box::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.1) 0%,
+          transparent 50%
+        );
+        pointer-events: none;
+      }
+
+      .stat-card {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 20px;
+        padding: 32px 24px;
+        text-align: center;
+        backdrop-filter: blur(20px);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .stat-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.05) 0%,
+          transparent 50%
+        );
+        pointer-events: none;
+      }
+
+      .cta-button {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        border-radius: 50px;
+        color: white !important;
+        display: inline-block;
+        font-size: 16px;
+        font-weight: 600;
+        padding: 20px 40px;
+        text-decoration: none;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        box-shadow: 0 10px 40px rgba(102, 126, 234, 0.4);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cta-button::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        transition: left 0.5s;
+      }
+
+      .cta-button:hover::before {
+        left: 100%;
+      }
+
+      .service-badge {
+        background: linear-gradient(
+          135deg,
+          rgba(102, 126, 234, 0.15) 0%,
+          rgba(118, 75, 162, 0.15) 100%
+        );
+        border: 1px solid rgba(102, 126, 234, 0.3);
+        border-radius: 30px;
+        color: #4a5568;
+        display: inline-block;
+        font-size: 13px;
+        font-weight: 600;
+        margin: 6px 4px;
+        padding: 12px 20px;
+        text-transform: capitalize;
+        letter-spacing: 0.5px;
+        backdrop-filter: blur(10px);
+        transition: all 0.3s ease;
+      }
+
+      .service-badge:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+      }
+
+      .value-card {
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        border-radius: 20px;
+        border: 1px solid #e2e8f0;
+        padding: 32px 24px;
+        text-align: center;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      .value-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+
+      .value-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      .partnership-card {
+        padding: 32px;
+        border-radius: 20px;
+        color: white;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+      }
+
+      .partnership-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+      }
+
+      .partnership-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.1) 0%,
+          transparent 50%
+        );
+        pointer-events: none;
+      }
+
+      .social-icon {
+        display: inline-block;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        margin: 0 8px;
+        text-align: center;
+        line-height: 40px;
+        color: white;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        font-size: 18px;
+      }
+
+      .social-icon:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      .linkedin {
+        background: linear-gradient(135deg, #0077b5 0%, #005885 100%);
+      }
+
+      .twitter {
+        background: linear-gradient(135deg, #1da1f2 0%, #0d8bd9 100%);
+      }
+
+      .instagram {
+        background: linear-gradient(135deg, #e4405f 0%, #c13584 100%);
+      }
+
+      .facebook {
+        background: linear-gradient(135deg, #1877f2 0%, #166fe5 100%);
+      }
+
+      @media only screen and (max-width: 600px) {
+        .mobile-stack {
+          width: 100% !important;
+          display: block !important;
+          padding: 0 0 20px 0 !important;
+        }
+
+        .service-badge {
+          font-size: 12px;
+          padding: 10px 16px;
+          margin: 4px 2px;
+        }
+
+        .value-card {
+          padding: 24px 16px;
+          margin-bottom: 16px;
+        }
+      }
+    </style>
+  </head>
+
+  <body style="margin: 0; padding: 0; background-color: #f7fafc">
+    <!-- Email Container -->
+    <table
+      role="presentation"
+      width="100%"
+      cellspacing="0"
+      cellpadding="0"
+      border="0"
+    >
+      <tr>
+        <td align="center" style="padding: 20px 0">
+          <!-- Email Content -->
+          <table
+            role="presentation"
+            width="600"
+            cellspacing="0"
+            cellpadding="0"
+            border="0"
+            style="
+              background-color: #ffffff;
+              margin: 0 auto;
+              border-radius: 20px;
+              overflow: hidden;
+              box-shadow: 0 25px 80px rgba(0, 0, 0, 0.15);
+            "
+          >
+            <!-- Header with Enhanced Gradient -->
+            <tr>
+              <td
+                class="gradient-bg"
+                align="center"
+                style="padding: 60px 40px; position: relative"
+              >
+                <div style="position: relative; z-index: 2">
+                  <img
+                    src="https://res.cloudinary.com/djztnhi5i/image/upload/v1748889583/pirhotech-logo_tkveeg.png"
+                    alt="PiRhoTech"
+                    width="70"
+                    style="
+                      display: block;
+                      margin: 0 auto 24px auto;
+                      filter: brightness(1.2);
+                    "
+                  />
+                  <h1
+                    style="
+                      margin: 0 0 16px 0;
+                      font-size: 36px;
+                      color: #ffffff;
+                      font-weight: 700;
+                      text-align: center;
+                      line-height: 1.2;
+                      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+                    "
+                  >
+                    Scale Without Limits
+                  </h1>
+                  <p
+                    style="
+                      margin: 0;
+                      font-size: 20px;
+                      color: rgba(255, 255, 255, 0.9);
+                      text-align: center;
+                      font-weight: 400;
+                      text-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
+                    "
+                  >
+                    Your agency's technical capacity, multiplied
+                  </p>
+                </div>
+              </td>
+            </tr>
+            <!-- Hook Section -->
+            <tr>
+              <td style="padding: 50px 40px 30px 40px">
+                <p
+                  style="
+                    margin: 0 0 12px 0;
+                    font-size: 14px;
+                    color: #667eea;
+                    font-weight: 700;
+                    text-transform: uppercase;
+                    letter-spacing: 1.5px;
+                  "
+                >
+                  ✨ Confidential Partnership Proposal
+                </p>
+                <h2
+                  style="
+                    margin: 0 0 24px 0;
+                    font-size: 32px;
+                    color: #1a202c;
+                    font-weight: 700;
+                    line-height: 1.3;
+                  "
+                >
+                  What if you could take on 3x more projects without hiring
+                  anyone?
+                </h2>
+                <p
+                  style="
+                    margin: 0 0 20px 0;
+                    font-size: 18px;
+                    color: #4a5568;
+                    line-height: 1.6;
+                  "
+                >
+                  Dear [CEO/CTO Name],
+                </p>
+                <p
+                  style="
+                    margin: 0 0 28px 0;
+                    font-size: 17px;
+                    color: #4a5568;
+                    line-height: 1.7;
+                  "
+                >
+                  While your agency excels at winning clients, imagine if you
+                  never had to turn down a project due to technical limitations
+                  again.
+                </p>
+                <div class="highlight-box" style="position: relative">
+                  <p
+                    style="
+                      margin: 0;
+                      font-size: 22px;
+                      color: #ffffff;
+                      font-weight: 600;
+                      text-align: center;
+                      position: relative;
+                      z-index: 2;
+                      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+                    "
+                  >
+                    🚀 We're your invisible technical team that makes impossible
+                    deadlines possible
+                  </p>
+                </div>
+              </td>
+            </tr>
+            <!-- Value Props - 3 Key Points -->
+            <tr>
+              <td style="padding: 0 40px 50px 40px">
+                <table
+                  role="presentation"
+                  width="100%"
+                  cellspacing="0"
+                  cellpadding="0"
+                  border="0"
+                >
+                  <tr>
+                    <td
+                      width="33%"
+                      valign="top"
+                      style="padding-right: 12px"
+                      class="mobile-stack"
+                    >
+                      <div class="value-card">
+                        <div
+                          style="
+                            font-size: 48px;
+                            margin-bottom: 20px;
+                            line-height: 1;
+                          "
+                        >
+                          ⚡
+                        </div>
+                        <h4
+                          style="
+                            margin: 0 0 16px 0;
+                            font-size: 20px;
+                            color: #1a202c;
+                            font-weight: 700;
+                          "
+                        >
+                          Lightning Fast
+                        </h4>
+                        <p
+                          style="
+                            margin: 0;
+                            font-size: 15px;
+                            color: #4a5568;
+                            line-height: 1.6;
+                          "
+                        >
+                          Deliver projects 40% faster with our parallel
+                          development approach
+                        </p>
+                      </div>
+                    </td>
+                    <td
+                      width="33%"
+                      valign="top"
+                      style="padding: 0 6px"
+                      class="mobile-stack"
+                    >
+                      <div class="value-card">
+                        <div
+                          style="
+                            font-size: 48px;
+                            margin-bottom: 20px;
+                            line-height: 1;
+                          "
+                        >
+                          🎯
+                        </div>
+                        <h4
+                          style="
+                            margin: 0 0 16px 0;
+                            font-size: 20px;
+                            color: #1a202c;
+                            font-weight: 700;
+                          "
+                        >
+                          Zero Overhead
+                        </h4>
+                        <p
+                          style="
+                            margin: 0;
+                            font-size: 15px;
+                            color: #4a5568;
+                            line-height: 1.6;
+                          "
+                        >
+                          No hiring, training, or management headaches. Just
+                          results.
+                        </p>
+                      </div>
+                    </td>
+                    <td
+                      width="33%"
+                      valign="top"
+                      style="padding-left: 12px"
+                      class="mobile-stack"
+                    >
+                      <div class="value-card">
+                        <div
+                          style="
+                            font-size: 48px;
+                            margin-bottom: 20px;
+                            line-height: 1;
+                          "
+                        >
+                          🔥
+                        </div>
+                        <h4
+                          style="
+                            margin: 0 0 16px 0;
+                            font-size: 20px;
+                            color: #1a202c;
+                            font-weight: 700;
+                          "
+                        >
+                          Your Brand
+                        </h4>
+                        <p
+                          style="
+                            margin: 0;
+                            font-size: 15px;
+                            color: #4a5568;
+                            line-height: 1.6;
+                          "
+                        >
+                          We work invisibly under your brand. Your clients see
+                          only you.
+                        </p>
+                      </div>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <!-- Services Section -->
+            <tr>
+              <td
+                style="
+                  padding: 0 40px 50px 40px;
+                  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+                "
+              >
+                <h3
+                  style="
+                    margin: 40px 0 32px 0;
+                    font-size: 28px;
+                    color: #1a202c;
+                    font-weight: 700;
+                    text-align: center;
+                  "
+                >
+                  Our Complete Service Arsenal
+                </h3>
+                <div style="text-align: center; line-height: 1.8">
+                  <span class="service-badge"> Web Development </span>
+                  <span class="service-badge"> Mobile App Development </span>
+                  <span class="service-badge"> AI Chatbot Integration </span>
+                  <span class="service-badge"> Process Automation </span>
+                  <span class="service-badge">
+                    Custom AI Model Development
+                  </span>
+                  <span class="service-badge"> E-commerce Solutions </span>
+                  <span class="service-badge"> API Integration </span>
+                  <span class="service-badge"> Cloud Infrastructure </span>
+                  <span class="service-badge"> Database Design </span>
+                  <span class="service-badge"> UI/UX Implementation </span>
+                  <span class="service-badge"> Quality Assurance </span>
+                  <span class="service-badge"> DevOps & Deployment </span>
+                </div>
+              </td>
+            </tr>
+            <!-- Partnership Models -->
+            <tr>
+              <td style="padding: 50px 40px">
+                <h3
+                  style="
+                    margin: 0 0 40px 0;
+                    font-size: 28px;
+                    color: #1a202c;
+                    font-weight: 700;
+                    text-align: center;
+                  "
+                >
+                  Choose Your Growth Model
+                </h3>
+                <table
+                  role="presentation"
+                  width="100%"
+                  cellspacing="0"
+                  cellpadding="0"
+                  border="0"
+                >
+                  <tr>
+                    <td
+                      width="50%"
+                      valign="top"
+                      style="padding-right: 16px"
+                      class="mobile-stack"
+                    >
+                      <div
+                        class="partnership-card"
+                        style="
+                          background: linear-gradient(
+                            135deg,
+                            #2d3748 0%,
+                            #1a202c 100%
+                          );
+                        "
+                      >
+                        <h4
+                          style="
+                            margin: 0 0 20px 0;
+                            font-size: 22px;
+                            color: #ffffff;
+                            font-weight: 700;
+                          "
+                        >
+                          🤝 White Label Partnership
+                        </h4>
+                        <p
+                          style="
+                            margin: 0;
+                            font-size: 16px;
+                            color: rgba(255, 255, 255, 0.9);
+                            line-height: 1.7;
+                          "
+                        >
+                          We become your invisible tech team. Your brand, your
+                          clients, our expertise. Seamless collaboration behind
+                          the scenes.
+                        </p>
+                      </div>
+                    </td>
+                    <td
+                      width="50%"
+                      valign="top"
+                      style="padding-left: 16px"
+                      class="mobile-stack"
+                    >
+                      <div
+                        class="partnership-card"
+                        style="
+                          background: linear-gradient(
+                            135deg,
+                            #667eea 0%,
+                            #764ba2 100%
+                          );
+                        "
+                      >
+                        <h4
+                          style="
+                            margin: 0 0 20px 0;
+                            font-size: 22px;
+                            color: #ffffff;
+                            font-weight: 700;
+                          "
+                        >
+                          💰 Revenue Share Model
+                        </h4>
+                        <p
+                          style="
+                            margin: 0;
+                            font-size: 16px;
+                            color: rgba(255, 255, 255, 0.9);
+                            line-height: 1.7;
+                          "
+                        >
+                          Zero upfront costs. We invest our time and expertise,
+                          you share the profits. Perfect for ambitious growth
+                          plans.
+                        </p>
+                      </div>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <!-- Social Proof -->
+            <tr>
+              <td
+                style="
+                  padding: 50px 40px;
+                  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+                "
+              >
+                <div class="stat-card">
+                  <div
+                    style="
+                      font-size: 56px;
+                      font-weight: 700;
+                      color: #667eea;
+                      margin-bottom: 16px;
+                      position: relative;
+                      z-index: 2;
+                    "
+                  >
+                    47%
+                  </div>
+                  <p
+                    style="
+                      margin: 0;
+                      font-size: 20px;
+                      color: #1a202c;
+                      font-weight: 600;
+                      position: relative;
+                      z-index: 2;
+                    "
+                  >
+                    Average revenue increase for our agency partners in Year 1
+                  </p>
+                  <p
+                    style="
+                      margin: 16px 0 0 0;
+                      font-size: 14px;
+                      color: #4a5568;
+                      position: relative;
+                      z-index: 2;
+                    "
+                  >
+                    Based on 50+ successful partnerships
+                  </p>
+                </div>
+              </td>
+            </tr>
+            <!-- CTA Section -->
+            <tr>
+              <td style="padding: 60px 40px; text-align: center">
+                <h3
+                  style="
+                    margin: 0 0 24px 0;
+                    font-size: 32px;
+                    color: #1a202c;
+                    font-weight: 700;
+                  "
+                >
+                  Ready to Scale Fearlessly?
+                </h3>
+                <p
+                  style="
+                    margin: 0 0 36px 0;
+                    font-size: 19px;
+                    color: #4a5568;
+                    line-height: 1.6;
+                    max-width: 400px;
+                    margin-left: auto;
+                    margin-right: auto;
+                  "
+                >
+                  30-minute strategy call. No pitch. Just solutions tailored to
+                  your agency's growth goals.
+                </p>
+                <a href="https://cal.com/pirhotech/30min" class="cta-button">
+                  Book Strategy Call
+                </a>
+                <p style="margin: 24px 0 0 0; font-size: 14px; color: #718096">
+                  Or reply to discuss your next big project
+                </p>
+              </td>
+            </tr>
+            <!-- Signature -->
+            <tr>
+              <td
+                style="
+                  padding: 40px 40px 30px 40px;
+                  border-top: 1px solid #e2e8f0;
+                "
+              >
+                <table
+                  role="presentation"
+                  width="100%"
+                  cellspacing="0"
+                  cellpadding="0"
+                  border="0"
+                >
+                  <tr>
+                    <td
+                      style="
+                        vertical-align: top;
+                        padding-right: 24px;
+                        width: 80px;
+                      "
+                    >
+                      <img
+                        src="https://res.cloudinary.com/djztnhi5i/image/upload/v1748888278/Professional_LinkedIn_Profile_Picture_ojowkr.png"
+                        alt="Farhan Sadik"
+                        width="70"
+                        height="70"
+                        style="
+                          border-radius: 50%;
+                          border: 3px solid #667eea;
+                          box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+                        "
+                      />
+                    </td>
+                    <td style="vertical-align: middle">
+                      <p
+                        style="
+                          margin: 0 0 6px 0;
+                          font-size: 20px;
+                          font-weight: 700;
+                          color: #1a202c;
+                        "
+                      >
+                        Farhan Sadik
+                      </p>
+                      <p
+                        style="
+                          margin: 0 0 6px 0;
+                          font-size: 15px;
+                          color: #4a5568;
+                          font-weight: 500;
+                        "
+                      >
+                        CEO & Technical Strategist
+                      </p>
+                      <p
+                        style="
+                          margin: 0 0 12px 0;
+                          font-size: 14px;
+                          color: #718096;
+                        "
+                      >
+                        PiRhoTech
+                      </p>
+                      <p
+                        style="
+                          margin: 0 0 16px 0;
+                          font-size: 14px;
+                          line-height: 1.6;
+                        "
+                      >
+                        <a
+                          href="mailto:farhan@pirhotech.com"
+                          style="
+                            color: #667eea;
+                            text-decoration: none;
+                            font-weight: 600;
+                          "
+                        >
+                          farhan@pirhotech.com
+                        </a>
+                        <span style="color: #cbd5e0; margin: 0 8px"> | </span>
+                        <a
+                          href="tel:+8801516503109"
+                          style="
+                            color: #667eea;
+                            text-decoration: none;
+                            font-weight: 600;
+                          "
+                        >
+                          +8801516503109
+                        </a>
+                      </p>
+                      <!-- Social Media Icons -->
+                      <div style="margin-top: 16px">
+                        <a
+                          href="https://linkedin.com/company/pirhotech"
+                          class="social-icon linkedin"
+                          style="color: white"
+                        >
+                          in
+                        </a>
+                        <a
+                          href="https://twitter.com/pirhotech"
+                          class="social-icon twitter"
+                          style="color: white"
+                        >
+                          tw
+                        </a>
+                        <a
+                          href="https://instagram.com/pirhotech"
+                          class="social-icon instagram"
+                          style="color: white"
+                        >
+                          ig
+                        </a>
+                        <a
+                          href="https://facebook.com/pirhotech"
+                          class="social-icon facebook"
+                          style="color: white"
+                        >
+                          fb
+                        </a>
+                      </div>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <!-- Footer -->
+            <tr>
+              <td
+                class="gradient-bg"
+                style="
+                  padding: 40px 40px;
+                  text-align: center;
+                  position: relative;
+                "
+              >
+                <div style="position: relative; z-index: 2">
+                  <p
+                    style="
+                      margin: 0 0 12px 0;
+                      color: rgba(255, 255, 255, 0.9);
+                      font-size: 16px;
+                      font-weight: 600;
+                    "
+                  >
+                    PiRhoTech - Scaling Digital Agencies Worldwide
+                  </p>
+                  <p
+                    style="
+                      margin: 0;
+                      color: rgba(255, 255, 255, 0.7);
+                      font-size: 13px;
+                    "
+                  >
+                    This email contains confidential partnership information.
+                  </p>
+                </div>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
